@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalluru Ravi Kiran - Graphic Designer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #2a2a72;
+            --primary-light: #3a3a8a;
+            --secondary: #ff9a00;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Skills Section */
+        .skills {
+            background-color: #f0f2f5;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .skill-item i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-item h3 {
+            margin-bottom: 15px;
+        }
+
+        /* Portfolio Section */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            position: relative;
+            background: white;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-info {
+            padding: 20px;
+        }
+
+        .portfolio-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .portfolio-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(42, 42, 114, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            background: var(--secondary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .portfolio-overlay a:hover {
+            transform: scale(1.1);
+        }
+
+        /* Project Folder Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 50px auto;
+            width: 90%;
+            max-width: 1000px;
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .project-header {
+            margin-bottom: 30px;
+        }
+
+        .project-header h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .project-image {
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .project-description {
+            margin-bottom: 30px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--dark);
+            color: white;
+        }
+
+        .contact .section-title h2 {
+            color: white;
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .contact-info-item i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-content {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .nav-links a {
+                color: white;
+                font-size: 1.2rem;
+            }
+            
+            .hamburger {
+                display: block;
+                color: var(--primary);
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Kalluru<span> Ravi Kiran</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Kalluru Ravi Kiran</h1>
+                <p>Graphic Designer specializing in creating compelling visual designs that enhance communication and identity.</p>
+                <div class="hero-btns">
+                    <a href="#portfolio" class="btn">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Creative Graphic Designer</h3>
+                    <p>I am a highly creative and detail-oriented graphic designer with one year of freelance experience in creating compelling visual designs. My expertise spans across Adobe InDesign, Photoshop, Illustrator, and Canva.</p>
+                    <p>I specialize in producing impactful designs such as flyers, posters, magazines, and branding materials that enhance communication and identity. I thrive on transforming abstract ideas into eye-catching visuals, and I approach every project with a blend of passion, precision, and a deep understanding of design principles.</p>
+                    <a href="#contact" class="btn">Hire Me</a>
+                </div>
+                <div class="about-image">
+                    <!-- Placeholder for profile image -->
+                    <img src="IMG-20250731-WA0013-removebg-preview.png" alt="Kalluru Ravi Kiran">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills" id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Skills</h2>
+            </div>
+            <div class="skills-container">
+                <div class="skill-item">
+                    <i class="fab fa-adobe"></i>
+                    <h3>Adobe InDesign</h3>
+                    <p>Professional layout design for magazines, brochures, and publications.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-adobe"></i>
+                    <h3>Adobe Photoshop</h3>
+                    <p>Photo editing, manipulation, and creative compositing.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-adobe"></i>
+                    <h3>Adobe Illustrator</h3>
+                    <p>Vector graphics, logos, and illustration work.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-palette"></i>
+                    <h3>Canva</h3>
+                    <p>Quick and efficient design creation for social media and marketing.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-figma"></i>
+                    <h3>Figma</h3>
+                    <p>UI/UX design and prototyping for digital products.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-edit"></i>
+                    <h3>Photopea</h3>
+                    <p>Online image editing with Photoshop-like functionality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Portfolio</h2>
+            </div>
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="posters">Posters</button>
+                <button class="filter-btn" data-filter="flyers">Flyers</button>
+                <button class="filter-btn" data-filter="magazines">Magazines</button>
+                <button class="filter-btn" data-filter="tshirts">T-Shirts</button>
+                <button class="filter-btn" data-filter="mockups">Mockups</button>
+                <button class="filter-btn" data-filter="thumbnails">Thumbnails</button>
+            </div>
+            <div class="portfolio-grid">
+                <!-- Portfolio items will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Folder Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="project-header">
+                <h2 id="projectTitle">Project Title</h2>
+                <p id="projectCategory">Category</p>
+            </div>
+            <div class="project-gallery" id="projectGallery">
+                <!-- Project images will be dynamically added here -->
+            </div>
+            <div class="project-description" id="projectDescription">
+                <!-- Project description will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Me</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>krk5679@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+91 9618649353</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Srikakulam, Andhra Pradesh</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-behance"></i></a>
+                <a href="#"><i class="fab fa-dribbble"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p>&copy; 2023 Kalluru Ravi Kiran. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Portfolio Data - This would typically come from a database or CMS
+        const portfolioItems = [
+            {
+                id: 1,
+                title: "FLYERS",
+                category: "flyers",
+                image: "Posters (1).png",
+                description: "Created a visually dynamic flyers  using Adobe Photoshop. The designs captures the energy of the event with vibrant colors and dynamic typography.",
+                images: [
+                    "AFROMUSIC.png",
+                    "ANIRUDH FLYER.jpg",
+                    "Add a heading.png",
+                    "justin.jpg",
+                    "weekend flyer 2.jpg"
+
+                ]
+            },
+            {
+                id: 2,
+                title: "Magazine Covers",
+                category: "magazines",
+                image: "Posters (3).png",
+                description: "Designed technical magazine cover pages for college publications. The design balances technical information with visual appeal to attract readers.",
+                images: [
+                    "Magazine Cover Page 1.jpg",
+                    "fashion.jpeg",
+                    "Technology Magazine.png",
+                    "TECHNICAL (3)_page-0001.jpg",
+                    "TECHNICAL.jpg"
+
+                ]
+            },
+            {
+                id: 3,
+                title: "POSTERS",
+                category: "posters",
+                image: "Posters (2).png",
+                description: "Designed a Set of Posters",
+                images: [
+                    "Delicious.png",
+                    "Nike shoe.jpg",
+                    "SPRITE POSTER.jpg",
+                    "poster og.jpg",
+                    "BEAST BOWL.png",
+                    "OG FAN MADE POSTER.jpg",
+                    "Untitled.jpg",
+                    "ROHIT.jpg",
+                    "Untitled-1.jpg"
+                ]
+            },
+
+             {
+                id: 6,
+                title: "LOGOS",
+                category: "mockups",
+                image: "Posters (5).png",
+                description: "Crafted logos",
+                images: [
+                    "Untitled design (14).png",
+                    "Untitled design (12).png",
+                    "Untitled design (13).png",
+                    "SPARKS.png",
+                    "oft.png",
+                    "Simply Graphic (3).png"
+                ]
+            },
+        
+            {
+                id: 7,
+                title: "MOCKUPS",
+                category: "tshirts",
+                image: "Posters (6).png",
+                description: "Created custom T-shirt designs and product design mockups for brands and events.",
+                images: [
+                    "TRAVEL LOGO.jpg",
+                    "TRAVEL T SHIERT.jpg",
+                    "Untitled-5.jpg",
+                    "TRAVEL BACK.jpg",
+                    "LUFFY LOGO.jpg",
+                    "LUFFY 1.jpg",
+                    "FRONT SIDE.jpg",
+                    "LUFFY TSHIRT BACK SIDE.jpg",
+                    "poster og.jpg",
+                    "Hoodie print.jpg",
+                    "2.jpg",
+                    "Black and White Circle Professional Stamp Logo (11).png",
+                    "Product Mockup.jpg",
+                    "Untitled design (12).png",
+                    "White Orange Simple Pattern 3D Food Box Packaging Mockup Pinterest Pin (2).png"
+                ]
+            },
+            {
+                id: 8,
+                title: "YouTube Thumbnails",
+                category: "thumbnails",
+                image: "Posters.png",
+                description: "Designed engaging YouTube thumbnails that increase click-through rates. Each thumbnail is optimized for visibility at small sizes.",
+                images: [
+                    "CAT 2025 (1).png",
+                    "JEE 2025.png",
+                    
+                ]
+            }
+        ];
+
+        // DOM Elements
+        const portfolioGrid = document.querySelector('.portfolio-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('projectModal');
+        const closeModal = document.querySelector('.close-modal');
+        const projectTitle = document.getElementById('projectTitle');
+        const projectCategory = document.getElementById('projectCategory');
+        const projectGallery = document.getElementById('projectGallery');
+        const projectDescription = document.getElementById('projectDescription');
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        // Display Portfolio Items
+        function displayPortfolioItems(items) {
+            portfolioGrid.innerHTML = '';
+            
+            items.forEach(item => {
+                const portfolioItem = document.createElement('div');
+                portfolioItem.className = `portfolio-item ${item.category}`;
+                portfolioItem.innerHTML = `
+                    <div class="portfolio-img">
+                        <img src="${item.image}" alt="${item.title}">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>${item.title}</h3>
+                        <p>${item.category.charAt(0).toUpperCase() + item.category.slice(1)}</p>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <a href="#" class="view-project" data-id="${item.id}">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                `;
+                portfolioGrid.appendChild(portfolioItem);
+            });
+            
+            // Add event listeners to view project buttons
+            document.querySelectorAll('.view-project').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = parseInt(this.getAttribute('data-id'));
+                    openProjectModal(id);
+                });
+            });
+        }
+
+        // Filter Portfolio Items
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                if (filter === 'all') {
+                    displayPortfolioItems(portfolioItems);
+                } else {
+                    const filteredItems = portfolioItems.filter(item => item.category === filter);
+                    displayPortfolioItems(filteredItems);
+                }
+            });
+        });
+
+        // Open Project Modal
+        function openProjectModal(id) {
+            const project = portfolioItems.find(item => item.id === id);
+            
+            if (project) {
+                projectTitle.textContent = project.title;
+                projectCategory.textContent = project.category.charAt(0).toUpperCase() + project.category.slice(1);
+                projectDescription.textContent = project.description;
+                
+                // Clear previous gallery items
+                projectGallery.innerHTML = '';
+                
+                // Add new gallery items
+                project.images.forEach(image => {
+                    const galleryItem = document.createElement('div');
+                    galleryItem.className = 'project-image';
+                    galleryItem.innerHTML = `<img src="${image}" alt="${project.title}">`;
+                    projectGallery.appendChild(galleryItem);
+                });
+                
+                // Show modal
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Close Modal
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Mobile Navigation Toggle
+        hamburger.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Initialize Portfolio
+        displayPortfolioItems(portfolioItems);
+
+        emailjs.init("y7DpD98_YPgAPOwYI");
+       
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Show loading state
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    submitBtn.disabled = true;
+    
+    // Get form data with SIMPLE variable names
+    const formData = {
+        name: this.querySelector('input[type="text"]').value,
+        email: this.querySelector('input[type="email"]').value,
+        subject: this.querySelectorAll('input[type="text"]')[1].value,
+        message: this.querySelector('textarea').value,
+        date: new Date().toLocaleString()
+    };
+    
+    console.log('Sending data:', formData);
+    
+    // Send with NEW template
+    emailjs.send("service_w5wvfgh","template_ympu9bd", formData)
+        .then(function(response) {
+            console.log('Success:', response);
+            alert('✅ Message sent successfully!');
+            document.getElementById('contactForm').reset();
+        }, function(error) {
+            console.error('Error:', error);
+            alert('❌ Error: ' + error.text);
+        })
+        .finally(function() {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        });
+});
+    
+        
+ 
+        // Rest of your existing JavaScript (portfolio filtering, etc.)
+    </script>
+</body>
+</html>
